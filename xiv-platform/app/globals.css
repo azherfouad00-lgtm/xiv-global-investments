@@ -1,0 +1,1057 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --xiv-bg: #080b10;
+  --xiv-bg-soft: #0d121a;
+  --xiv-panel: #111923;
+  --xiv-gold: #c6a66a;
+  --xiv-gold-light: #e0c58e;
+  --xiv-white: #f4f1e9;
+  --xiv-muted: #a5a7aa;
+  --xiv-line: rgba(198, 166, 106, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--xiv-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--xiv-bg);
+  color: var(--xiv-white);
+  font-family: "DM Sans", "IBM Plex Sans Arabic", sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+}
+
+.xiv-site {
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--xiv-bg);
+}
+
+.xiv-site[dir="rtl"] {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+}
+
+.xiv-header {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 94px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  background: rgba(7, 10, 15, .30);
+  backdrop-filter: blur(12px);
+}
+
+.xiv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.xiv-brand-mark {
+  color: var(--xiv-gold-light);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 37px;
+  font-weight: 500;
+  letter-spacing: -3px;
+}
+
+.xiv-brand-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  letter-spacing: 2px;
+}
+
+.xiv-brand-name strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.xiv-brand-name small {
+  color: var(--xiv-gold);
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.xiv-nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.xiv-nav a {
+  position: relative;
+  color: rgba(255,255,255,.76);
+  font-size: 12px;
+  transition: color .3s ease;
+}
+
+.xiv-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--xiv-gold);
+  transition: width .3s ease;
+}
+
+.xiv-nav a:hover {
+  color: var(--xiv-gold-light);
+}
+
+.xiv-nav a:hover::after {
+  width: 100%;
+}
+
+.xiv-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.xiv-language {
+  border: 0;
+  background: transparent;
+  color: var(--xiv-gold-light);
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.xiv-header-contact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 17px;
+  border: 1px solid var(--xiv-line);
+  color: var(--xiv-white);
+  font-size: 11px;
+  transition: .3s ease;
+}
+
+.xiv-header-contact:hover {
+  background: var(--xiv-gold);
+  color: #080b10;
+}
+
+.xiv-header-contact span {
+  color: var(--xiv-gold);
+}
+
+.xiv-menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.xiv-menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 1px;
+  margin: 6px;
+  background: var(--xiv-gold-light);
+}
+
+.xiv-hero {
+  position: relative;
+  min-height: 790px;
+  height: min(920px, 100vh);
+  display: flex;
+  align-items: center;
+  padding: 150px 10% 110px;
+  isolation: isolate;
+  background: #080b10;
+}
+
+.xiv-hero-image,
+.xiv-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.xiv-hero-image {
+  background-image: url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=2400&q=90");
+  background-size: cover;
+  background-position: center 48%;
+  transform: scale(1.02);
+  animation: xiv-hero-zoom 18s ease-in-out infinite alternate;
+}
+
+.xiv-hero-shade {
+  background:
+    linear-gradient(90deg, rgba(5,8,13,.94) 0%, rgba(5,8,13,.78) 43%, rgba(5,8,13,.28) 100%),
+    linear-gradient(0deg, rgba(5,8,13,.82) 0%, transparent 45%, rgba(5,8,13,.32) 100%);
+}
+
+@keyframes xiv-hero-zoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09); }
+}
+
+.xiv-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.xiv-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 32px;
+  color: var(--xiv-gold-light);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.xiv-eyebrow > span {
+  width: 34px;
+  height: 1px;
+  background: var(--xiv-gold);
+}
+
+.xiv-hero h1 {
+  margin: 0;
+  color: var(--xiv-white);
+  font-family: "Cormorant Garamond", "IBM Plex Sans Arabic", serif;
+  font-size: clamp(55px, 7.2vw, 104px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -2px;
+}
+
+.xiv-site[dir="rtl"] .xiv-hero h1,
+.xiv-site[dir="rtl"] .xiv-intro h2,
+.xiv-site[dir="rtl"] .xiv-section-heading h2,
+.xiv-site[dir="rtl"] .xiv-philosophy h2,
+.xiv-site[dir="rtl"] .xiv-contact h2 {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.xiv-hero h1 em,
+.xiv-section h2 em,
+.xiv-contact h2 em {
+  color: var(--xiv-gold-light);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.xiv-hero-description {
+  max-width: 520px;
+  margin: 28px 0 35px;
+  color: rgba(255,255,255,.72);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 2;
+}
+
+.xiv-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.xiv-button-primary {
+  min-height: 52px;
+  padding: 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  background: var(--xiv-gold);
+  color: #101319;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .3s ease;
+}
+
+.xiv-button-primary:hover {
+  background: var(--xiv-gold-light);
+  transform: translateY(-3px);
+}
+
+.xiv-button-primary span {
+  font-size: 17px;
+}
+
+.xiv-button-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(255,255,255,.8);
+  font-size: 12px;
+  transition: .3s ease;
+}
+
+.xiv-button-text:hover {
+  color: var(--xiv-gold-light);
+}
+
+.xiv-hero-orbit {
+  position: absolute;
+  z-index: 3;
+  right: 10%;
+  bottom: 18%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 19px;
+}
+
+.xiv-orbit {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(198,166,106,.4);
+  border-radius: 50%;
+  animation: xiv-orbit-spin 18s linear infinite;
+}
+
+.xiv-orbit::before,
+.xiv-orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(198,166,106,.20);
+  border-radius: 50%;
+}
+
+.xiv-orbit::before {
+  inset: 10px;
+}
+
+.xiv-orbit::after {
+  inset: -9px;
+  border-style: dashed;
+  opacity: .6;
+}
+
+@keyframes xiv-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+.xiv-orbit-inner {
+  color: var(--xiv-gold-light);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 48px;
+  letter-spacing: -4px;
+  animation: xiv-orbit-counter 18s linear infinite;
+}
+
+@keyframes xiv-orbit-counter {
+  to { transform: rotate(-360deg); }
+}
+
+.xiv-orbit-dot {
+  position: absolute;
+  top: 10px;
+  left: 26px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--xiv-gold-light);
+  box-shadow: 0 0 15px var(--xiv-gold);
+}
+
+.xiv-orbit-slogan {
+  color: rgba(255,255,255,.75);
+  font-size: 8px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.xiv-hero-bottom {
+  position: absolute;
+  right: 10%;
+  bottom: 36px;
+  left: 10%;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,.55);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.xiv-section {
+  padding: 125px 10%;
+}
+
+.xiv-section-label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--xiv-gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.xiv-section-label span {
+  color: rgba(255,255,255,.42);
+  font-size: 10px;
+}
+
+.xiv-intro {
+  background: var(--xiv-bg);
+}
+
+.xiv-intro-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 10%;
+  align-items: end;
+  margin-top: 55px;
+}
+
+.xiv-intro h2,
+.xiv-section-heading h2,
+.xiv-philosophy h2,
+.xiv-contact h2 {
+  margin: 0;
+  color: var(--xiv-white);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(43px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.xiv-intro h2 em,
+.xiv-philosophy h2 em {
+  color: var(--xiv-gold-light);
+  font-weight: 400;
+}
+
+.xiv-intro-copy p {
+  margin: 0 0 25px;
+  color: var(--xiv-muted);
+  font-size: 14px;
+  line-height: 2.1;
+  font-weight: 300;
+}
+
+.xiv-inline-link {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--xiv-line);
+  color: var(--xiv-gold-light);
+  font-size: 12px;
+}
+
+.xiv-statement {
+  position: relative;
+  min-height: 470px;
+  display: flex;
+  align-items: center;
+  padding: 80px 12%;
+  isolation: isolate;
+}
+
+.xiv-statement-image,
+.xiv-statement-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.xiv-statement-image {
+  background-image: url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+.xiv-statement-overlay {
+  background: linear-gradient(90deg, rgba(5,8,13,.94), rgba(5,8,13,.52));
+}
+
+.xiv-statement-content {
+  max-width: 750px;
+}
+
+.xiv-gold-line {
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-bottom: 30px;
+  background: var(--xiv-gold);
+}
+
+.xiv-statement-content p {
+  margin: 0 0 28px;
+  color: var(--xiv-white);
+  font-family: "Cormorant Garamond", "IBM Plex Sans Arabic", serif;
+  font-size: clamp(32px, 4.4vw, 57px);
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+.xiv-statement-content small {
+  color: var(--xiv-gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.xiv-sectors {
+  background: #0b1017;
+}
+
+.xiv-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 55px;
+}
+
+.xiv-section-heading h2 {
+  margin-top: 35px;
+}
+
+.xiv-section-heading > p {
+  max-width: 340px;
+  margin: 0 0 8px;
+  color: var(--xiv-muted);
+  font-size: 13px;
+  line-height: 2;
+  font-weight: 300;
+}
+
+.xiv-sector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.xiv-sector-card {
+  position: relative;
+  min-height: 330px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  background-color: #18212c;
+  background-size: cover;
+  background-position: center;
+  text-align: start;
+  cursor: pointer;
+  isolation: isolate;
+  transition: border-color .4s ease, transform .4s ease;
+}
+
+.xiv-sector-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(5,8,13,.15), rgba(5,8,13,.9));
+  transition: background .4s ease;
+}
+
+.xiv-sector-card:hover {
+  border-color: rgba(198,166,106,.6);
+  transform: translateY(-5px);
+}
+
+.xiv-sector-card:hover::before,
+.xiv-sector-card.expanded::before {
+  background: linear-gradient(180deg, rgba(5,8,13,.25), rgba(5,8,13,.96));
+}
+
+.xiv-sector-number {
+  color: var(--xiv-gold-light);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+}
+
+.xiv-sector-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  max-width: 95%;
+}
+
+.xiv-sector-title {
+  color: white;
+  font-family: "Cormorant Garamond", "IBM Plex Sans Arabic", serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.xiv-site[dir="rtl"] .xiv-sector-title {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 21px;
+}
+
+.xiv-sector-description {
+  color: rgba(255,255,255,.73);
+  font-size: 11px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.xiv-sector-arrow {
+  position: absolute;
+  right: 23px;
+  bottom: 24px;
+  color: var(--xiv-gold-light);
+  font-size: 22px;
+}
+
+.xiv-site[dir="rtl"] .xiv-sector-arrow {
+  right: auto;
+  left: 23px;
+}
+
+.xiv-philosophy {
+  background: var(--xiv-bg);
+}
+
+.xiv-philosophy-top h2 {
+  margin-top: 38px;
+}
+
+.xiv-principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  margin-top: 75px;
+}
+
+.xiv-principles article {
+  padding-top: 25px;
+  border-top: 1px solid var(--xiv-line);
+}
+
+.xiv-principles article > span {
+  color: var(--xiv-gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+}
+
+.xiv-principles h3 {
+  margin: 25px 0 13px;
+  color: var(--xiv-white);
+  font-family: "Cormorant Garamond", "IBM Plex Sans Arabic", serif;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.xiv-principles p {
+  margin: 0;
+  color: var(--xiv-muted);
+  font-size: 12px;
+  line-height: 2;
+  font-weight: 300;
+}
+
+.xiv-contact {
+  position: relative;
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 100px 10%;
+  isolation: isolate;
+}
+
+.xiv-contact-image,
+.xiv-contact-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.xiv-contact-image {
+  background-image: url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2200&q=85");
+  background-size: cover;
+  background-position: center;
+}
+
+.xiv-contact-overlay {
+  background: linear-gradient(90deg, rgba(5,8,13,.96), rgba(5,8,13,.60));
+}
+
+.xiv-contact-content {
+  max-width: 700px;
+}
+
+.xiv-contact h2 {
+  margin-top: 35px;
+}
+
+.xiv-contact-content > p {
+  max-width: 470px;
+  margin: 24px 0 32px;
+  color: rgba(255,255,255,.72);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.xiv-footer {
+  padding: 55px 10% 25px;
+  background: #070a0f;
+}
+
+.xiv-footer-brand {
+  margin-bottom: 20px;
+}
+
+.xiv-footer > p {
+  color: var(--xiv-muted);
+  font-size: 12px;
+}
+
+.xiv-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 45px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.10);
+  color: rgba(255,255,255,.42);
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.xiv-site[dir="rtl"] .xiv-hero-content,
+.xiv-site[dir="rtl"] .xiv-intro-grid,
+.xiv-site[dir="rtl"] .xiv-section-heading,
+.xiv-site[dir="rtl"] .xiv-philosophy-top,
+.xiv-site[dir="rtl"] .xiv-contact-content {
+  text-align: right;
+}
+
+.xiv-site[dir="rtl"] .xiv-eyebrow,
+.xiv-site[dir="rtl"] .xiv-section-label {
+  letter-spacing: 0;
+}
+
+.xiv-site[dir="rtl"] .xiv-hero-orbit {
+  right: auto;
+  left: 10%;
+}
+
+.xiv-site[dir="rtl"] .xiv-hero-bottom {
+  right: 10%;
+  left: 10%;
+}
+
+.xiv-site[dir="rtl"] .xiv-hero-actions {
+  flex-direction: row;
+}
+
+.xiv-site[dir="rtl"] .xiv-button-primary,
+.xiv-site[dir="rtl"] .xiv-button-text,
+.xiv-site[dir="rtl"] .xiv-inline-link {
+  flex-direction: row;
+}
+
+.xiv-site[dir="rtl"] .xiv-principles {
+  text-align: right;
+}
+
+@media (max-width: 1050px) {
+  .xiv-header {
+    padding: 0 5%;
+  }
+
+  .xiv-nav {
+    gap: 20px;
+  }
+
+  .xiv-hero {
+    padding-right: 7%;
+    padding-left: 7%;
+  }
+
+  .xiv-section {
+    padding-right: 7%;
+    padding-left: 7%;
+  }
+
+  .xiv-sector-card {
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 760px) {
+  .xiv-header {
+    min-height: 76px;
+    padding: 0 6%;
+  }
+
+  .xiv-brand-mark {
+    font-size: 31px;
+  }
+
+  .xiv-brand-name strong {
+    font-size: 9px;
+  }
+
+  .xiv-brand-name small {
+    font-size: 8px;
+  }
+
+  .xiv-header-contact {
+    display: none;
+  }
+
+  .xiv-menu-toggle {
+    display: block;
+    padding: 5px;
+  }
+
+  .xiv-nav {
+    position: absolute;
+    top: 76px;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 6% 22px;
+    background: rgba(7,10,15,.97);
+    border-bottom: 1px solid var(--xiv-line);
+  }
+
+  .xiv-nav.is-open {
+    display: flex;
+  }
+
+  .xiv-nav a {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+
+  .xiv-nav a::after {
+    display: none;
+  }
+
+  .xiv-header-actions {
+    gap: 12px;
+  }
+
+  .xiv-hero {
+    min-height: 780px;
+    height: 100svh;
+    max-height: 900px;
+    padding: 160px 7% 170px;
+    align-items: center;
+  }
+
+  .xiv-hero-image {
+    background-position: 57% center;
+  }
+
+  .xiv-hero-shade {
+    background:
+      linear-gradient(90deg, rgba(5,8,13,.86), rgba(5,8,13,.52)),
+      linear-gradient(0deg, rgba(5,8,13,.88), transparent 75%);
+  }
+
+  .xiv-hero h1 {
+    font-size: clamp(49px, 12vw, 75px);
+  }
+
+  .xiv-hero-description {
+    max-width: 95%;
+    font-size: 13px;
+  }
+
+  .xiv-hero-orbit {
+    right: 8%;
+    bottom: 105px;
+    transform: scale(.7);
+    transform-origin: bottom right;
+  }
+
+  .xiv-site[dir="rtl"] .xiv-hero-orbit {
+    right: auto;
+    left: 8%;
+    transform-origin: bottom left;
+  }
+
+  .xiv-hero-bottom {
+    right: 7%;
+    left: 7%;
+    bottom: 25px;
+    font-size: 8px;
+  }
+
+  .xiv-section {
+    padding: 85px 7%;
+  }
+
+  .xiv-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 38px;
+  }
+
+  .xiv-intro h2,
+  .xiv-section-heading h2,
+  .xiv-philosophy h2,
+  .xiv-contact h2 {
+    font-size: clamp(39px, 10vw, 57px);
+  }
+
+  .xiv-statement {
+    min-height: 390px;
+    padding: 65px 8%;
+  }
+
+  .xiv-statement-content p {
+    font-size: 37px;
+  }
+
+  .xiv-section-heading {
+    display: block;
+  }
+
+  .xiv-section-heading > p {
+    margin-top: 25px;
+  }
+
+  .xiv-sector-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .xiv-sector-card {
+    min-height: 260px;
+    padding: 17px;
+  }
+
+  .xiv-sector-title {
+    font-size: 22px;
+  }
+
+  .xiv-site[dir="rtl"] .xiv-sector-title {
+    font-size: 17px;
+  }
+
+  .xiv-sector-description {
+    font-size: 10px;
+  }
+
+  .xiv-sector-arrow {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .xiv-site[dir="rtl"] .xiv-sector-arrow {
+    right: auto;
+    left: 15px;
+  }
+
+  .xiv-principles {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 50px;
+  }
+
+  .xiv-contact {
+    min-height: 510px;
+    padding: 80px 7%;
+  }
+
+  .xiv-footer {
+    padding: 45px 7% 22px;
+  }
+
+  .xiv-footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .xiv-site[dir="rtl"] .xiv-hero-content,
+  .xiv-site[dir="rtl"] .xiv-intro-grid,
+  .xiv-site[dir="rtl"] .xiv-section-heading,
+  .xiv-site[dir="rtl"] .xiv-philosophy-top,
+  .xiv-site[dir="rtl"] .xiv-contact-content {
+    text-align: right;
+  }
+}
+
+@media (max-width: 420px) {
+  .xiv-hero {
+    min-height: 740px;
+  }
+
+  .xiv-hero h1 {
+    font-size: 45px;
+  }
+
+  .xiv-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .xiv-hero-orbit {
+    bottom: 95px;
+    transform: scale(.58);
+  }
+
+  .xiv-sector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .xiv-sector-card {
+    min-height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
