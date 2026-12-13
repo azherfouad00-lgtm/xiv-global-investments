@@ -415,7 +415,7 @@ export default function Home() {
         </p>
 
         <div className="xiv-footer-bottom">
-          <span>© {new Date().getFullYear()} XIV GLOBAL INVESTMENTS</span>
+        <span>© 2026 XIV GLOBAL INVESTMENTS</span>
           <span>
             {ar
               ? "المحتوى تعريفي ولا يمثل عرضاً استثمارياً أو ضماناً للعوائد."
